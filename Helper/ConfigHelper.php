@@ -14,7 +14,7 @@ use Magento\Store\Model\StoreManagerInterface;
 
 class ConfigHelper
 {
-    const TEST_URL = 'https://stage.checkout-api.avarda.com/';
+    const TEST_URL = 'https://checkout-api.stage.avarda.com/';
     const PROD_URL = 'https://checkout-api.avarda.com/';
     const STAGE_WIDGET_JS_URL = 'https://payment-widget.stage.avarda.com/cdn/payment-widget.js';
     const PROD_WIDGET_JS_URL = 'https://payment-widget.avarda.com/cdn/payment-widget.js';
@@ -229,7 +229,7 @@ class ConfigHelper
      */
     protected function getConfigValue($key)
     {
-        return $this->config->getValue($key, ScopeInterface::SCOPE_STORE);
+        return $this->config->getValue($key, ScopeInterface::SCOPE_STORE, $this->getStoreCode());
     }
 
     /**
